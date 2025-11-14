@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Señor Papa </title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="google-site-verification" content="e2RHeTc2VZgk1Nedt0HRIN6ukegPFFUxb5ZsDWuc7A8" />
+</head>
+<body>
+<header>
+  <div class="header-content">
+    <div class="logo-container">
+      <a href="index.html">
+        <img src="img general/logo.PNG" alt="Logo Señor Papa" class="logo">
+      </a>
+      <h1>EL SEÑOR PAPA</h1>
+    </div>
+
+    <!-- Botón de menú hamburguesa -->
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+
+    <nav>
+      <ul class="menu">
+        <li><a href="index.html" class="activo">Inicio</a></li>
+       <li class="submenu">
+  <a href="productos.html">Productos ▾</a>
+  <ul class="submenu-items">
+    <li><a href="preparacion.html">Preparación</a></li>
+  </ul>
+</li>
+        <li><a href="formulario.html">Reservación</a></li>
+        <li class="submenu">
+  <a href="nosotros.html">Nosotros ▾</a>
+  <ul class="submenu-items">
+    <li><a href="mision.html">Misión</a></li>
+    <li><a href="vision.html">Visión</a></li>
+    <li><a href="medioambiente.html">medioambiente</a></li>
+    <li><a href="contactanos.html">contactanos</a></li>
+  </ul>
+</li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="contacto-container">
+    <h2>Contáctanos</h2>
+
+    <form id="form-whatsapp">
+  <label for="nombre">Nombre:</label>
+  <input type="text" id="nombre" required>
+
+  <label for="email">Correo electrónico:</label>
+  <input type="email" id="email" required>
+
+  <label for="tema">Motivo del mensaje:</label>
+  <select id="tema">
+    <option value="Consulta de pedidos">Consulta de pedidos</option>
+    <option value="Preguntas generales">Preguntas generales</option>
+    <option value="Otro">Otro</option>
+  </select>
+
+  <label for="mensaje">Mensaje:</label>
+  <textarea id="mensaje" required></textarea>
+
+  <button type="submit" class="btn-enviar">Enviar mensaje</button>
+</form>
+
+  </div>
+</main>
+<footer>
+    <p>Samuel Montes, Felipe Riascos y Laurenth Valencia | El mundo de las Papas</p>
+   </footer>
+   <script>
+document.getElementById("form-whatsapp").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let email = document.getElementById("email").value;
+    let tema = document.getElementById("tema").value;
+    let mensaje = document.getElementById("mensaje").value;
+
+    let numero = "573226338380"; // ← REEMPLAZA CON TU NÚMERO REAL
+
+    let texto = `*Nuevo mensaje desde la web*%0A
+*Nombre:* ${nombre}%0A
+*Correo:* ${email}%0A
+*Motivo:* ${tema}%0A
+*Mensaje:* ${mensaje}`;
+
+    let url = `https://wa.me/${numero}?text=${texto}`;
+
+    window.open(url, "_blank");
+});
+</script>
+
+</body>
+</html>

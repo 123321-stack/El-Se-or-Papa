@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+  <div class="header-content">
+    <div class="logo-container">
+      <a href="index.html">
+        <img src="img general/logo.PNG" alt="Logo Señor Papa" class="logo">
+      </a>
+      <h1>EL SEÑOR PAPA</h1>
+    </div>
+
+    <!-- Botón de menú hamburguesa -->
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+
+    <nav>
+      <ul class="menu">
+        <li><a href="index.html" class="activo">Inicio</a></li>
+      <li class="submenu">
+  <a href="productos.html">Productos ▾</a>
+  <ul class="submenu-items">
+    <li><a href="preparacion.html">Preparación</a></li>
+  </ul>
+</li>
+        <li><a href="formulario.html">Reservación</a></li>
+<li class="submenu">
+  <a href="nosotros.html">Nosotros ▾</a>
+  <ul class="submenu-items">
+    <li><a href="mision.html">Misión</a></li>
+    <li><a href="vision.html">Visión</a></li>
+    <li><a href="medioambiente.html">medioambiente</a></li>
+    <li><a href="contactanos.html">contactanos</a></li>
+  </ul>
+</li>
+        <li class="carrito-icono">
+          <a href="carrito.html">🛒 <span id="contador-carrito">0</span></a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+
+
+    <main>
+        <section>
+            <h2>1000 Maneras Para Enamorarte De La Papa</h2>
+            <div class="productos">
+               <article class="producto">
+  <img src="img general/img1.jpeg" alt="Pavé de Papa" style="width:250px; height:auto; border-radius:15px;"onclick="abrirModal(this)">
+  <h3 class="nombre">Pavé de Papa</h3>
+  <p class="precio">$7.00</p>
+  <p class="descripcion">
+    Delicadas láminas de papa horneadas lentamente con crema fresca, mantequilla y un toque de queso fundido.
+    Su textura suave y dorado perfecto hacen de este plato el acompañamiento ideal.
+  </p>
+  <label>Cantidad:</label>
+<input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Pavé de Papa" data-precio="7.00">
+    🛒 Añadir al carrito
+  </button>
+</article>
+ <article class="producto">
+  <img src="img general/img2.jpeg" alt="Bastones de Papa y Queso" style="width: 200px; height:auto; border-radius:15px;"onclick="abrirModal(this)">
+  <h3 class="nombre">Bastones de Papa y Queso</h3>
+  <p class="precio">$7.00</p>
+  <p class="descripcion">
+ Crujientes por fuera y suaves por dentro, estos bastones combinan el sabor dorado de la papa con el toque fundente del queso. Una preparación irresistible, perfecta para compartir o disfrutar como entrada. Cada bocado ofrece una mezcla deliciosa de textura y sabor que conquista al instante.</p>
+                <label>Cantidad:</label>
+<input type="number" min="1" value="1" class="cantidad">
+<button class="agregar-carrito" data-nombre="Bastones de Papa y Queso" data-precio="7.00">Añadir al carrito</button>
+               </article>
+              <article class="producto">
+  <img src="img general/img3.jpeg" alt="Mochis de Papa" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Mochis de Papa</h3>
+  <p class="precio">$9.00</p>
+  <p class="descripcion">
+    Suaves y delicados bocaditos elaborados con papa y una textura ligeramente elástica, inspirados en la cocina oriental.
+    Dorados al exterior y tiernos por dentro, ofrecen un sabor sutil y reconfortante que combina a la perfección con salsas saladas o dulces.
+    Una experiencia diferente y deliciosa en cada bocado.
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Mochis de Papa" data-precio="9.00">Añadir al carrito</button>
+</article>
+
+<article class="producto">
+  <img src="img general/img4.jpeg" alt="Papas Boom" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Papas Boom</h3>
+  <p class="precio">$10.00</p>
+  <p class="descripcion">
+    Deliciosas esferas doradas por fuera y suaves por dentro, rellenas con un cremoso puré de papa y un toque de queso fundido o carne sazonada.
+    Su textura crujiente y su sabor casero las convierten en un bocado irresistible, perfecto como entrada o acompañamiento.
+    ¡Una explosión de sabor en cada mordisco!
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Papas Boom" data-precio="10.00">Añadir al carrito</button>
+</article>
+<!-- 1. Tater Tots -->
+<article class="producto">
+  <img src="img general/img8.jpeg" alt="Tater Tots" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Tater Tots</h3>
+  <p class="precio">$8.00</p>
+  <p class="descripcion">
+    Pequeños cilindros de papa rallada fritos hasta quedar crujientes por fuera y suaves por dentro. Ideales como snack o acompañamiento.
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Tater Tots" data-precio="8.00">Añadir al carrito</button>
+</article>
+
+<!-- 2. Papas Fritas -->
+<article class="producto">
+  <img src="img general/img9.jpeg" alt="Papas Fritas" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Papas Fritas</h3>
+  <p class="precio">$6.00</p>
+  <p class="descripcion">
+    Bastones dorados y crujientes, con el toque justo de sal. El clásico acompañamiento que nunca falla.
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Papas Fritas" data-precio="6.00">Añadir al carrito</button>
+</article>
+<!-- 4. Salchipapa -->
+<article class="producto">
+  <img src="img general/img10.jpeg" alt="Salchipapa" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Salchipapa</h3>
+  <p class="precio">$12.00</p>
+  <p class="descripcion">
+    Mezcla de papas fritas con salchichas y salsas, una combinación popular y deliciosa de sabor urbano.
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Salchipapa" data-precio="12.00">Añadir al carrito</button>
+</article>
+
+<!-- 5. Tortilla de Papa -->
+<article class="producto">
+  <img src="img general/img7.jpeg" alt="Tortilla de Papa" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Tortilla de Papa</h3>
+  <p class="precio">$9.00</p>
+  <p class="descripcion">
+    Preparación tradicional de huevo con papas, suave por dentro y dorada por fuera. Ideal para cualquier momento del día.
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Tortilla de Papa" data-precio="9.00">Añadir al carrito</button>
+</article>
+
+<!-- 6. Papas Hasselback -->
+<article class="producto">
+  <img src="img general/img11.jpeg" alt="Papas Hasselback" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Papas Hasselback</h3>
+  <p class="precio">$11.00</p>
+  <p class="descripcion">
+    Papas enteras con cortes finos, horneadas con mantequilla y especias. Crujientes por fuera y tiernas por dentro.
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Papas Hasselback" data-precio="11.00">Añadir al carrito</button>
+</article>
+
+<!-- 7. Gamja Jorim -->
+<article class="producto">
+  <img src="img general/img12.jpeg" alt="Gamja Jorim" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Gamja Jorim</h3>
+  <p class="precio">$10.00</p>
+  <p class="descripcion">
+    Papas glaseadas al estilo coreano en salsa de soya dulce y salada. Suaves, brillantes y llenas de sabor oriental.
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Gamja Jorim" data-precio="10.00">Añadir al carrito</button>
+</article>
+
+<!-- 8. Potato Skins -->
+<article class="producto">
+  <img src="img general/img7.jpeg" alt="Potato Skins" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Potato Skins</h3>
+  <p class="precio">$9.50</p>
+  <p class="descripcion">
+    Cáscaras de papa horneadas y rellenas con queso, tocineta y crema agria. Un clásico de los aperitivos americanos.
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Potato Skins" data-precio="9.50">Añadir al carrito</button>
+</article>
+
+<!-- 10. Papas Dauphine -->
+<article class="producto">
+  <img src="img general/img13.jpeg" alt="Papas Dauphine" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Papas Dauphine</h3>
+  <p class="precio">$11.00</p>
+  <p class="descripcion">
+    Mezcla de puré de papa con masa choux, frita hasta volverse ligera y esponjosa. Un toque elegante y delicado.
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Papas Dauphine" data-precio="11.00">Añadir al carrito</button>
+</article>
+
+<!-- 11. Chips de Papa -->
+<article class="producto">
+  <img src="img general/img14.jpeg" alt="Chips de Papa" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Chips de Papa</h3>
+  <p class="precio">$5.00</p>
+  <p class="descripcion">
+    Rodajas delgadas y crujientes de papa frita, el snack perfecto para compartir en cualquier momento.
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Chips de Papa" data-precio="5.00">Añadir al carrito</button>
+</article>
+
+<!-- 12. Cazzilli -->
+<article class="producto">
+  <img src="img general/img15.jpeg" alt="Cazzilli" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Cazzilli</h3>
+  <p class="precio">$9.00</p>
+  <p class="descripcion">
+    Croquetas sicilianas de papa con ajo y perejil, fritas hasta dorarse. Un toque mediterráneo en cada bocado.
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Cazzilli" data-precio="9.00">Añadir al carrito</button>
+</article>
+
+<!-- 14. Papa Rellena -->
+<article class="producto">
+  <img src="img general/img16.jpeg" alt="Papa Rellena" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Papa Rellena</h3>
+  <p class="precio">$10.00</p>
+  <p class="descripcion">
+    Papa cocida rellena de carne sazonada y huevo, empanizada y frita hasta lograr una capa dorada y crujiente.
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Papa Rellena" data-precio="10.00">Añadir al carrito</button>
+</article>
+
+<!-- 15. Papas Noisette -->
+<article class="producto">
+  <img src="img general/img5.jpeg" alt="Papas Noisette" style="width:250px; height:auto; border-radius:15px;" onclick="abrirModal(this)">
+  <h3 class="nombre">Papas Noisette</h3>
+  <p class="precio">$8.00</p>
+  <p class="descripcion">
+    Pequeñas bolitas de papa doradas por fuera y suaves por dentro. Perfectas como guarnición elegante y deliciosa.
+  </p>
+  <label>Cantidad:</label>
+  <input type="number" min="1" value="1" class="cantidad">
+  <button class="agregar-carrito" data-nombre="Papas Noisette" data-precio="8.00">Añadir al carrito</button>
+</article>
+
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Samuel Montes, Felipe Riascos y Laurenth Valencia | El mundo de las Papas</p>
+    </footer>
+<div id="modal" class="modal">
+  <span class="cerrar" onclick="cerrarModal()">&times;</span>
+  <div class="modal-contenido">
+    <img id="modal-imagen" src="" alt="">
+    <p id="modal-descripcion"></p>
+  </div>
+</div>
+
+
+
+<script>
+// === SISTEMA DE CARRITO CON CONTADOR EN TIEMPO REAL ===
+
+// Esperamos a que el contenido esté listo
+document.addEventListener("DOMContentLoaded", () => {
+  const botones = document.querySelectorAll(".agregar-carrito");
+  const contadorCarrito = document.getElementById("contador-carrito");
+
+  // Función para actualizar el número del carrito
+  function actualizarContador() {
+    const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+    if (contadorCarrito) contadorCarrito.textContent = totalItems;
+  }
+
+  // Inicializar contador al cargar la página
+  actualizarContador();
+
+  // Evento para cada botón "Agregar al carrito"
+  botones.forEach((boton) => {
+    boton.addEventListener("click", (e) => {
+      const producto = e.target.closest("article");
+      const nombre = boton.dataset.nombre;
+      const precio = parseFloat(boton.dataset.precio);
+      const cantidad = parseInt(producto.querySelector(".cantidad").value);
+
+      let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+      const existente = carrito.find(item => item.nombre === nombre);
+
+      if (existente) {
+        existente.cantidad += cantidad;
+      } else {
+        carrito.push({ nombre, precio, cantidad });
+      }
+
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+
+      // Actualiza el contador sin recargar
+      actualizarContador();
+
+      // Mensaje de confirmación
+      alert(`${cantidad} × ${nombre} se agregó al carrito 🛒`);
+    });
+  });
+});
+</script>
+
+<script>
+// === FUNCIONES PARA ABRIR Y CERRAR EL MODAL ===
+function abrirModal(imgElement) {
+  const modal = document.getElementById("modal");
+  const imagenModal = document.getElementById("imagenModal");
+  imagenModal.src = imgElement.src;
+  modal.style.display = "flex";
+}
+
+function cerrarModal() {
+  const modal = document.getElementById("modal");
+  modal.style.display = "none";
+}
+</script>
+
+<style>
+/* === ESTILO DEL MODAL === */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal img {
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #fff;
+  transition: transform 0.3s ease;
+}
+
+.modal img:hover {
+  transform: scale(1.05);
+}
+</style>
+<script>
+  // Botón hamburguesa: abrir/cerrar menú
+  const menuToggle = document.querySelector(".menu-toggle");
+  const menu = document.querySelector(".menu");
+
+  menuToggle.addEventListener("click", () => {
+    menu.classList.toggle("mostrar");
+  });
+</script>
+<!-- CSS necesario -->
+<style>
+  .descripcion { transition: all .25s ease; text-align: justify; margin-top:10px; }
+  .ocultar { display: none !important; }
+  .img-zoom { transform: scale(1.05); transition: transform .25s ease; }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Asegúrate que los productos tengan la clase .producto y la descripción .descripcion
+  document.querySelectorAll('.producto').forEach(prod => {
+    // Oculta todas las descripciones al cargar
+    const desc = prod.querySelector('.descripcion');
+    if (desc) desc.classList.add('ocultar');
+
+    // Añadir listener a la imagen dentro del producto
+    const img = prod.querySelector('img');
+    if (img) {
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', () => {
+        const d = prod.querySelector('.descripcion');
+        if (!d) return console.warn('No se encontró .descripcion en', prod);
+        d.classList.toggle('ocultar');
+        img.classList.toggle('img-zoom');
+      });
+    }
+  });
+});
+</script>
+<script>
+  function abrirModal(imagenElemento) {
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modal-imagen");
+    const modalDesc = document.getElementById("modal-descripcion");
+
+    const producto = imagenElemento.closest(".producto");
+    const descripcion = producto.querySelector(".descripcion").innerText;
+
+    modalImg.src = imagenElemento.src;
+    modalDesc.innerText = descripcion;
+    modal.style.display = "flex";
+  }
+
+  function cerrarModal() {
+    document.getElementById("modal").style.display = "none";
+  }
+
+  window.onclick = function (event) {
+    const modal = document.getElementById("modal");
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  };
+</script>
+</body>
+</html>

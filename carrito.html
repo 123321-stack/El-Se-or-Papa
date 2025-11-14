@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de Compras - El Señor Papa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+  <div class="header-content">
+    <div class="logo-container">
+      <a href="index.html">
+        <img src="img general/logo.PNG" alt="Logo Señor Papa" class="logo">
+      </a>
+      <h1>EL SEÑOR PAPA</h1>
+    </div>
+
+    <!-- Botón de menú hamburguesa -->
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+
+    <nav>
+      <ul class="menu">
+        <li><a href="index.html" class="activo">Inicio</a></li>
+   <li class="submenu">
+  <a href="productos.html">Productos ▾</a>
+  <ul class="submenu-items">
+    <li><a href="preparacion.html">Preparación</a></li>
+  </ul>
+</li>
+        <li><a href="formulario.html">Reservación</a></li>
+        <li class="submenu">
+  <a href="nosotros.html">Nosotros ▾</a>
+  <ul class="submenu-items">
+    <li><a href="mision.html">Misión</a></li>
+    <li><a href="vision.html">Visión</a></li>
+    <li><a href="medioambiente.html">medioambiente</a></li>
+  </ul>
+</li>
+
+        <li class="carrito-icono">
+          <a href="carrito.html">🛒 <span id="contador-carrito">0</span></a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+  <main class="carrito">
+    <h2>🛍️ Tu Carrito de Compras</h2>
+    <ul id="lista-carrito" class="lista-carrito"></ul>
+
+    <div class="carrito-total">
+      <p><strong>Total:</strong> $<span id="total">0</span></p>
+      <button id="vaciar-carrito" class="btn-vaciar">Vaciar Carrito</button>
+    </div>
+    <!-- Botón para confirmar compra -->
+<!-- Botones de acción -->
+<div class="confirmar-compra">
+  <button id="confirmar-btn" class="btn-confirmar">Confirmar compra</button>
+  <button id="cancelar-btn" class="btn-cancelar" style="display:none;">Cancelar compra</button>
+</div>
+
+<!-- Sección de método de pago (oculta al inicio) -->
+<section id="metodo-pago" style="display: none; margin-top: 20px;">
+  <h2>💳 Selecciona tu método de pago</h2>
+
+  <form id="form-pago" action="https://formsubmit.co/elmundodelapapa1@gmail.com" method="POST">
+  <input type="hidden" name="_subject" value="Nuevo pedido desde El Señor Papa">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+
+  <div class="metodos-pago">
+  <label class="opcion-pago">
+    <input type="radio" name="pago" value="Tarjeta de crédito / débito" required>
+    <i class="fa-solid fa-credit-card"></i>
+    <span>Tarjeta</span>
+  </label>
+
+  <label class="opcion-pago">
+    <input type="radio" name="pago" value="Efectivo">
+    <i class="fa-solid fa-money-bill-wave"></i>
+    <span>Efectivo</span>
+  </label>
+
+  <label class="opcion-pago">
+    <input type="radio" name="pago" value="Transferencia bancaria">
+    <i class="fa-solid fa-building-columns"></i>
+    <span>Transferencia</span>
+  </label>
+</div>
+
+  <label>Nombre:</label><br>
+  <input type="text" name="nombre" required><br>
+
+  <label>Correo electrónico:</label><br>
+  <input type="email" name="correo" required><br>
+
+  <label>Detalles del pedido:</label><br>
+  <input type="pedido" name="pedido" required><br>
+
+  <button type="submit" class="btn-finalizar">Finalizar compra</button>
+</form>
+
+</section>
+
+  </main>
+
+ <script>
+const listaCarrito = document.getElementById('lista-carrito');
+const total = document.getElementById('total');
+const vaciarBtn = document.getElementById('vaciar-carrito');
+const contadorCarrito = document.getElementById('contador-carrito');
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+// === Mostrar productos del carrito ===
+function actualizarCarrito() {
+  listaCarrito.innerHTML = '';
+  let totalPrecio = 0;
+  let totalItems = 0;
+
+  carrito.forEach((item, index) => {
+    const subtotal = item.precio * item.cantidad;
+    totalPrecio += subtotal;
+    totalItems += item.cantidad;
+
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <strong>${item.nombre}</strong> - $${item.precio.toFixed(2)} c/u<br>
+      <label>Cantidad: </label>
+      <input type="number" min="1" value="${item.cantidad}" onchange="cambiarCantidad(${index}, this.value)">
+      <span>Subtotal: $${subtotal.toFixed(2)}</span>
+      <button onclick="eliminarItem(${index})">❌</button>
+    `;
+    listaCarrito.appendChild(li);
+  });
+
+  total.textContent = totalPrecio.toFixed(2);
+  contadorCarrito.textContent = totalItems;
+  localStorage.setItem("carrito", JSON.stringify(carrito));
+}
+
+// === Cambiar cantidad de un producto ===
+function cambiarCantidad(index, nuevaCantidad) {
+  nuevaCantidad = parseInt(nuevaCantidad);
+  if (isNaN(nuevaCantidad) || nuevaCantidad < 1) nuevaCantidad = 1;
+
+  carrito[index].cantidad = nuevaCantidad;
+  localStorage.setItem("carrito", JSON.stringify(carrito));
+
+  // Recalcular y actualizar subtotales
+  let totalPrecio = 0;
+  let totalItems = 0;
+  const items = document.querySelectorAll("#lista-carrito li");
+
+  carrito.forEach((item, i) => {
+    const subtotal = item.precio * item.cantidad;
+    totalPrecio += subtotal;
+    totalItems += item.cantidad;
+
+    const spanSubtotal = items[i].querySelector("span");
+    if (spanSubtotal) spanSubtotal.textContent = `Subtotal: $${subtotal.toFixed(2)}`;
+  });
+
+  document.getElementById("total").textContent = totalPrecio.toFixed(2);
+  document.getElementById("contador-carrito").textContent = totalItems;
+}
+
+// === Eliminar producto ===
+function eliminarItem(index) {
+  carrito.splice(index, 1);
+  actualizarCarrito();
+}
+
+// === Vaciar todo el carrito ===
+vaciarBtn.addEventListener('click', () => {
+  carrito = [];
+  actualizarCarrito();
+});
+
+// === Mostrar carrito al cargar ===
+actualizarCarrito();
+</script>
+
+<script>
+// === Mostrar los productos del carrito en el textarea ===
+function mostrarPedidoEnFormulario() {
+  const pedido = document.getElementById("pedido");
+  const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+  if (carrito.length === 0) {
+    pedido.value = "No hay productos en el carrito.";
+    return;
+  }
+
+  let texto = "🛒 Pedido de El Señor Papa:\n\n";
+  carrito.forEach(item => {
+    texto += `${item.nombre} - Cantidad: ${item.cantidad} - Precio: $${item.precio.toFixed(2)}\n`;
+  });
+
+  const total = carrito.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
+  texto += `\n💰 Total: $${total.toFixed(2)}`;
+  pedido.value = texto;
+}
+
+// Cuando se muestre el formulario, llenamos los detalles
+document.getElementById("confirmar-btn").addEventListener("click", mostrarPedidoEnFormulario);
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const span = document.getElementById('contador-carrito');
+
+  function contarDesdeLocalStorage() {
+    const raw = localStorage.getItem('carrito');
+    if (!span) return; // si no existe el span no hacemos nada
+
+    if (!raw) {
+      span.textContent = 0;
+      return 0;
+    }
+
+    try {
+      const data = JSON.parse(raw);
+
+      let total = 0;
+      if (Array.isArray(data)) {
+        // array de objetos {nombre, precio, cantidad} o array de strings
+        if (data.length && typeof data[0] === 'object') {
+          total = data.reduce((s, it) => s + (parseInt(it.cantidad) || 0), 0);
+        } else {
+          // array simple (nombres) -> contamos elementos
+          total = data.length;
+        }
+      } else if (data && typeof data === 'object') {
+        // quizá guardaste { items: [...] }
+        if (Array.isArray(data.items)) {
+          total = data.items.reduce((s, it) => s + (parseInt(it.cantidad) || 0), 0);
+        } else {
+          total = 0;
+        }
+      } else {
+        total = 0;
+      }
+
+      span.textContent = total;
+      return total;
+    } catch (err) {
+      // si no es JSON válido, intenta contar por seguridad
+      span.textContent = 0;
+      return 0;
+    }
+  }
+
+  // Inicializa contador al cargar la página
+  contarDesdeLocalStorage();
+
+  // Escucha cambios en localStorage desde otras pestañas
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'carrito') {
+      contarDesdeLocalStorage();
+    }
+  });
+});
+</script>
+<script>
+  // Botón hamburguesa: abrir/cerrar menú
+  const menuToggle = document.querySelector(".menu-toggle");
+  const menu = document.querySelector(".menu");
+
+  menuToggle.addEventListener("click", () => {
+    menu.classList.toggle("mostrar");
+  });
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const confirmarBtn = document.getElementById("confirmar-btn");
+  const cancelarBtn = document.getElementById("cancelar-btn");
+  const metodoPago = document.getElementById("metodo-pago");
+  const formPago = document.getElementById("form-pago");
+
+  // Ocultamos la sección al inicio
+  metodoPago.style.display = "none";
+
+  // Al dar clic en confirmar compra
+  confirmarBtn.addEventListener("click", () => {
+    metodoPago.style.display = "block";
+    metodoPago.classList.add("mostrar");
+
+    // Mostrar botón cancelar
+    cancelarBtn.style.display = "inline-block";
+
+    // Desactivar el botón de confirmar
+    confirmarBtn.disabled = true;
+    confirmarBtn.textContent = "Mostrando opciones de pago...";
+  });
+
+  // Botón para cancelar la compra
+  cancelarBtn.addEventListener("click", () => {
+    metodoPago.classList.remove("mostrar");
+    setTimeout(() => {
+      metodoPago.style.display = "none";
+    }, 500); // esperar que termine la animación
+
+    // Rehabilitar confirmar y ocultar cancelar
+    confirmarBtn.disabled = false;
+    confirmarBtn.textContent = "Confirmar compra";
+    cancelarBtn.style.display = "none";
+  });
+
+  // Cuando se envía el formulario (finaliza la compra)
+  formPago.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const metodo = document.querySelector('input[name="pago"]:checked').value;
+
+    metodoPago.innerHTML = `
+      <div class="mensaje-final" style="text-align:center; margin-top:20px;">
+        <h2>🎉 ¡Gracias por tu compra!</h2>
+        <p>Has elegido pagar con <strong>${metodo}</strong>.</p>
+        <p>Tu pedido será procesado pronto 🥔💛</p>
+        <a href="index.html" class="btn-volver">Volver al inicio</a>
+      </div>
+    `;
+
+    // Limpia el carrito después del pago
+    localStorage.removeItem("carrito");
+    document.getElementById("contador-carrito").textContent = "0";
+  });
+});
+</script>
+</body>
+</html>

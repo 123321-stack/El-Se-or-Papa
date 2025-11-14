@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Señor Papa </title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="google-site-verification" content="e2RHeTc2VZgk1Nedt0HRIN6ukegPFFUxb5ZsDWuc7A8" />
+</head>
+<body>
+<header>
+  <div class="header-content">
+    <div class="logo-container">
+      <a href="index.html">
+        <img src="img general/logo.PNG" alt="Logo Señor Papa" class="logo">
+      </a>
+      <h1>EL SEÑOR PAPA</h1>
+    </div>
+
+    <!-- Botón de menú hamburguesa -->
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+
+    <nav>
+      <ul class="menu">
+        <li><a href="index.html" class="activo">Inicio</a></li>
+      <li class="submenu">
+  <a href="productos.html">Productos ▾</a>
+  <ul class="submenu-items">
+    <li><a href="preparacion.html">Preparación</a></li>
+  </ul>
+</li>
+        <li><a href="formulario.html">Reservación</a></li>
+        <li class="submenu">
+  <a href="nosotros.html">Nosotros ▾</a>
+  <ul class="submenu-items">
+    <li><a href="mision.html">Misión</a></li>
+    <li><a href="vision.html">Visión</a></li>
+    <li><a href="medioambiente.html">medioambiente</a></li>
+    <li><a href="contactanos.html">contactanos</a></li>
+  </ul>
+</li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+   <main>
+    <section>
+        <h2>1000 Maneras Para Enamorarte De La Papa</h2>
+        <p>Hola esto es un poco del mundo que queremos que ustedes vean</p>
+        <div class="slider-contenedor">
+  <div class="slider-imagenes">
+   <img src="img general/img3.jpeg">
+<img src="img general/img7.jpeg">
+<img src="img general/img6.jpeg">
+<img src="img general/img8.jpeg">
+
+  </div>
+  <div class="slider-puntos">
+    <span class="punto activo" data-index="0"></span>
+    <span class="punto" data-index="1"></span>
+    <span class="punto" data-index="2"></span>
+    <span class="punto" data-index="3"></span>
+  </div>
+</div>
+    </section>
+    <article>
+        <h3>1000 Maneras de Enamorarte de la Papa</h3>
+        <p>Nosotros queremos que todos puedan ver un poco del mundo de las papas y como poder utilizarlas al 100%</p>
+    </article>
+   </main>
+   <footer>
+    <p>Samuel Montes, Felipe Riascos y Laurenth Valencia | El mundo de las Papas</p>
+   </footer>
+       <!-- Modal para ampliar imagen -->
+<div id="modal" class="modal" onclick="cerrarModal()">
+  <img id="imagenModal">
+</div>
+
+<script>
+function abrirModal(imagen) {
+  const modal = document.getElementById("modal");
+  const imagenModal = document.getElementById("imagenModal");
+  imagenModal.src = imagen.src;
+  modal.style.display = "flex";
+}
+
+function cerrarModal() {
+  document.getElementById("modal").style.display = "none";
+}
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const span = document.getElementById('contador-carrito');
+
+  function contarDesdeLocalStorage() {
+    const raw = localStorage.getItem('carrito');
+    if (!span) return; // si no existe el span no hacemos nada
+
+    if (!raw) {
+      span.textContent = 0;
+      return 0;
+    }
+
+    try {
+      const data = JSON.parse(raw);
+
+      let total = 0;
+      if (Array.isArray(data)) {
+        // array de objetos {nombre, precio, cantidad} o array de strings
+        if (data.length && typeof data[0] === 'object') {
+          total = data.reduce((s, it) => s + (parseInt(it.cantidad) || 0), 0);
+        } else {
+          // array simple (nombres) -> contamos elementos
+          total = data.length;
+        }
+      } else if (data && typeof data === 'object') {
+        // quizá guardaste { items: [...] }
+        if (Array.isArray(data.items)) {
+          total = data.items.reduce((s, it) => s + (parseInt(it.cantidad) || 0), 0);
+        } else {
+          total = 0;
+        }
+      } else {
+        total = 0;
+      }
+
+      span.textContent = total;
+      return total;
+    } catch (err) {
+      // si no es JSON válido, intenta contar por seguridad
+      span.textContent = 0;
+      return 0;
+    }
+  }
+
+  // Inicializa contador al cargar la página
+  contarDesdeLocalStorage();
+
+  // Escucha cambios en localStorage desde otras pestañas
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'carrito') {
+      contarDesdeLocalStorage();
+    }
+  });
+});
+</script>
+<script>
+  // Botón hamburguesa: abrir/cerrar menú
+  const menuToggle = document.querySelector(".menu-toggle");
+  const menu = document.querySelector(".menu");
+
+  menuToggle.addEventListener("click", () => {
+    menu.classList.toggle("mostrar");
+  });
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  let index = 0;
+  const imagenes = document.querySelector('.slider-imagenes');
+  const puntos = document.querySelectorAll('.punto');
+  const total = puntos.length;
+
+  function cambiarSlider(n) {
+    index = n;
+    imagenes.style.transform = `translateX(-${index * 100}%)`;
+    actualizarPuntos();
+  }
+
+  function actualizarPuntos() {
+    puntos.forEach(p => p.classList.remove("activo"));
+    puntos[index].classList.add("activo");
+  }
+
+  puntos.forEach(p => {
+    p.addEventListener("click", () => {
+      cambiarSlider(parseInt(p.dataset.index));
+      reiniciarAuto();
+    });
+  });
+
+  // --- Auto Slider ---
+  let auto = setInterval(() => {
+    index = (index + 1) % total;
+    cambiarSlider(index);
+  }, 4000);
+
+  function reiniciarAuto() {
+    clearInterval(auto);
+    auto = setInterval(() => {
+      index = (index + 1) % total;
+      cambiarSlider(index);
+    }, 4000);
+  }
+
+});
+</script>
+<audio id="musicaFondo" src="videos y audios/audiodefondo.mp3" autoplay loop></audio>
+
+<script>
+document.addEventListener("click", function() {
+    const audio = document.getElementById("musicaFondo");
+    audio.volume = 0.1;
+    audio.play();
+}, { once: true });
+</script>
+</body>
+</html>
